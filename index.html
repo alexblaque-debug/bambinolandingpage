@@ -13,7 +13,7 @@ header small{color:var(--gold);letter-spacing:.18em;font-size:10px}.wrapper{max-
 <div class="stage" id="stage" tabindex="0" role="group" aria-label="Drag or use arrow keys to change views of the coat"><img id="mainImg" alt="BAMBINO Legacy Art Coat"><div class="angle" id="angle">FRONT · 0°</div><button class="zoom" id="zoom">ZOOM +</button><div class="stage-note">DRAG LEFT / RIGHT TO EXPLORE</div></div>
 <div class="controls"><button class="btn" id="prev">← PREVIOUS</button><span class="fine" id="counter">VIEW 1 OF 4</span><button class="btn" id="play">▶ AUTO TOUR</button><button class="btn" id="next">NEXT →</button></div>
 <div class="views" id="views"></div></section>
-<aside class="product"><span class="pill">COLLECTOR'S EDITION</span><div class="price">$495.00</div><p class="copy">A bold crimson tailored coat with hand-painted-inspired multicolor BAMBINO typography across the front and a portrait artwork across the back.</p><div class="divider"></div><strong>SELECT SIZE</strong><div class="sizes" id="sizes"></div><div class="fine">Size selection is a product preview. Checkout is not connected on this page.</div><div class="divider"></div><button class="primary" style="width:100%;opacity:.6;cursor:not-allowed" disabled>PRE-ORDER — COMING SOON</button><p>Crimson wool sets the stage for graffiti-inspired lettering, a crown motif, and bold portrait artwork on this structured overcoat. Designed by Alex Blaque, the Legacy Art Coat tells a story at the heart of BAMBINO—the legacy a mother builds and the story her daughter carries forward.</p>
+<aside class="product"><span class="pill">COLLECTOR'S EDITION</span><div class="price">$495.00</div><p class="copy">A bold crimson tailored coat with hand-painted-inspired multicolor BAMBINO typography across the front and a portrait artwork across the back.</p><div class="divider"></div><strong>SELECT SIZE</strong><div class="sizes" id="sizes"></div><p class="fine">Estimated to ship in 4–6 weeks after ordering. $9.99 U.S. shipping.</p><div class="divider"></div><button class="primary" id="preorder-pending" style="width:100%;opacity:.6;cursor:not-allowed" disabled>PRE-ORDERS OPEN DECEMBER 1</button><a class="primary" id="preorder-link" style="text-align:center;text-decoration:none" hidden href="https://zqdpdw-nc.myshopify.com/products/the-legacy-art-coat-crimson-collectors-edition">PRE-ORDER ON SHOPIFY</a><p>Crimson wool sets the stage for graffiti-inspired lettering, a crown motif, and bold portrait artwork on this structured overcoat. Designed by Alex Blaque, the Legacy Art Coat tells a story at the heart of BAMBINO—the legacy a mother builds and the story her daughter carries forward.</p>
 <p><strong>Materials</strong><br>Wool and polyester</p>
 <p><strong>Care</strong><br>Dry clean only</p><div class="msg"><strong>About this preview:</strong> These are four original reference photographs. The drag and auto-tour controls cycle between verified views; they do <em>not</em> create unseen angles or represent a complete 360° 3D reconstruction. The opposite-side views and faithful textured 3D model are still needed.</div></aside></div><div class="footer">Not simply fashion. Art in motion.</div></main>
 <script>
@@ -28,4 +28,17 @@ stage.onpointerup=e=>{if(startX!==null){const dx=e.clientX-startX;if(Math.abs(dx
 stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stop();setView(current+1)}if(e.key==='ArrowLeft'){e.preventDefault();stop();setView(current-1)}});
 document.getElementById('zoom').onclick=()=>{stage.classList.toggle('zoomed');document.getElementById('zoom').textContent=stage.classList.contains('zoomed')?'ZOOM −':'ZOOM +'};
 const sizes=document.getElementById('sizes');['S','M','L','XL','XXL','XXXL'].forEach(s=>{let b=document.createElement('button');b.className='size';b.textContent=s;b.onclick=()=>{picked=s;document.querySelectorAll('.size').forEach(x=>x.classList.toggle('selected',x.textContent===s))};sizes.appendChild(b)});document.querySelectorAll('.size')[1].classList.add('selected');setView(0);
+
+const preorderOpensAt = Date.parse('2026-12-01T05:00:00Z');
+function showPreorderLink() {
+  document.getElementById('preorder-pending').hidden = true;
+  document.getElementById('preorder-link').style.display = 'block';
+  document.getElementById('preorder-link').hidden = false;
+}
+const timeUntilPreorder = preorderOpensAt - Date.now();
+if (timeUntilPreorder <= 0) {
+  showPreorderLink();
+} else {
+  setTimeout(showPreorderLink, timeUntilPreorder);
+}
 </script></body></html>
